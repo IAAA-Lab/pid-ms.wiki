@@ -1,0 +1,1 @@
+Aquí se irán recogiendo fuentes de información para ayudar a la comunidad. Nuestro primer recurso es [Implementación de Identificadores usando URI en INSPIRE](https://github.com/IAAA-Lab/pid-ms/wiki/Implementaci%C3%B3n-de-Identificadores-usando-URI-en-INSPIRE).
