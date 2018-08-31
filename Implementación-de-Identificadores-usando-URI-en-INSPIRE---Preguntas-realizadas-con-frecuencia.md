@@ -1,3 +1,5 @@
+Este documento recoge ideas expuestas publicadas en la [FAQ de INSPIRE](https://inspire.ec.europa.eu/implementation-identifiers-using-uris-inspire-%E2%80%93-frequently-asked-questions/59309) sobre URI adaptadas a la experiencia en España junto con otras ideas recogidas de la discusión con publicadores de datos. Este documento está pensado para la extensión por lo que cualquier sugerencia de mejora/cambio hágala mediante la creación de una [Issue](https://github.com/IAAA-Lab/pid-ms/issues/new).
+
 # ¿Por qué INSPIRE recomienda usar URI del esquema http para implementar identificadores?
 
 Originalmente, la implementación de INSPIRE no estaba restringida a la Web por lo que se consideraron otros mecanismo de identificación. [Ahora no hay expectativa de que se utilice una red diferente a la Web en INSPIRE](https://inspire.ec.europa.eu/implementation-identifiers-using-uris-inspire-%E2%80%93-frequently-asked-questions/59309). En la Web la información se referencia mediante URI del esquema http. Por lo tanto, para que INSPIRE pueda ser interoperable con otras infraestructuras de información, en particular en el contexto del gobierno electrónico, el uso de URI del esquema http se considera prudente.
@@ -45,55 +47,105 @@ Varios estados miembro están trabajando en el uso de URI en INSPIRE, por ejempl
 ](http://docs.jhs-suositukset.fi/jhs-suositukset/JHS193_en/JHS193_en.html)
 * France: [Guide sur les identifiants de ressource uniques (2016)](http://cnig.gouv.fr/wp-content/uploads/2016/02/GuideIRU-corrig%C3%A9-v2.pdf)
 * Reino Unido: [Designing URI Sets for Location (2011)](https://data.gov.uk/sites/default/files/Designing_URI_Sets_for_Location-V1.0.pdf)
-¿Quién asigna los URI?
 
-Una vez que un dominio ha sido registrado a nivel nacional (o por una organización internacional), idealmente por el cuerpo coordinador y los espacios de nombres apropiados acordados, el proveedor de datos puede continuar asignando el URI y publicar sus datos.
+# ¿Quién asigna los URI?
 
-¿Inspire va a organizar un marco de URI?
+En condiciones ideales, en cada estado miembro debe haber una entidad coordinadora nacional que mantiene prefijos comunes para todos los URI en función del tipo de recurso identificado y que se componen de un dominio y, opcionalmente, de una ruta. Por ejemplo, en España podría ser `http://datos.idee.es/catalogo` para conjuntos de datos y `http://datos.idee.es/recurso` para objetos espaciales. La entidad coordinadora nacional y los proveedores de datos acuerdan los espacios de nombres (`namespace`) apropiados para crear identificadores de recursos y quién es el responsable de garantizar la unicidad de los identificadores locales (`code`, `localId`, etc.). Por ejemplo, se podría acordar entre todos que `http://datos.idee.es/catalogo` es el espacio de nombres que va a ser utilizado para identificar todos los conjuntos de datos de España, mientras que el proveedor de un conjunto de datos concreta podría acordar con la coordinadora que `http://datos.idee.es/recurso/bddl` es el espacio de nombres que va a ser utilizado para identificar todos los objetos espaciales de dicho conjunto. Una vez llegado el acuerdo, el responsable asignado del espacio de nombres, normalmente, el proveedor de datos, será el responsable de mantener los identificadores locales y publicar los datos. 
 
-No, el marco existe porque INSPIRE está reutilizando los recursos web existentes. Idealmente, cada estado miembro (y tal vez la UE para cualquier conjunto de datos verdaderamente paneuropeo), establecerá su propio dominio y gestionará sus propios recursos. Esto reducirá los costos y garantizará que los estados miembros no estén limitados por los recursos de terceros.
+# ¿Va a existir alguna infraestructura a nivel UE para asignar URI?
 
-No tenemos mecanismos de URI definidos a nivel nacional en mi estado miembro: ¿cómo empiezo?
+No. Tal vez si hay algún conjunto de datos verdaderamente paneuropeo.
 
-Acérquese a su organismo coordinador nacional en primera instancia. También observe lo que otros Estados miembros han estado haciendo y aproveche las oportunidades para debatir esto en los grupos paneuropeos de INSPIRE.
+# ¿Qué hacer mientras que no exista un mecanismo nacional de asignación de URI?
 
-¿Puedo usar identificadores temáticos para objetos espaciales?
+Todos los espacios de nombres que se van a utilizar hasta que exista el mecanismo nacional de asignación son provisionales. El [artículo 9 del Reglamento 1089/2010](https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:02010R1089-20131230&from=EN) exige en su apartado 2:
+> El identificador externo de objeto que identifica de manera única objetos espaciales no se modificará durante el ciclo de vida de un objeto espacial.
+
+Implica en la práctica que el cambio de espacio de nombres, que sería la principal consecuencia del mecanismo nacional, se debe implementar de la siguiente manera:
+* Si se utilizan atributos de ciclo de vida:
+  * Dar de baja los recursos con el anterior espacio de nombres a una fecha dada (por ejemplo, en objetos espaciales indicándolo con  `endLifespanVersion`).
+  * Republicar los recursos cambiando en su identificador el espacio de nombres.
+  * Resolver las antiguas URI a los nuevos recursos.
+* Si no se utilizan atributos de ciclo de vida:
+  * Republicar los recursos cambiando en su identificador el espacio de nombres.
+  * Resolver las antiguas URI a los nuevos recursos.
+
+El resultado es que tanto las antiguas como las nuevas URI apuntan a los recursos que usan los nuevos espacios de nombres. En cualquier caso habrá que verificar que las aplicaciones que utilicen estos recursos no se van afectadas. Una solución técnica es incluir en las cabeceras http de respuesta de la resolución de la antigua URI información sobre la equivalencia entre espacios de nombres. 
+
+# ¿Cómo nos afecta la [Norma Técnica de Interoperabilidad de Reutilización de Recursos de Información](https://www.boe.es/boe/dias/2013/03/04/pdfs/BOE-A-2013-2380.pdf)?
+
+Como administraciones públicas esta norma técnica nos da un marco de referencia para identificar con URI información reutilizable. Establece una estructura general de URI:
+
+> http://{base}/{carácter}[/{sector}][/{dominio}][.{ext}][#{concepto}]
+>
+> http://{base}/{carácter}[/{sector}][/{dominio}][/{concepto}][.{ext}]
+
+Esta estructura puede variar dependiendo de las necesidades o preferencias de una organización pero la parte `base` y `carácter` son invariables. `carácter` es una lista controlada de valores:
+* `catalogo`: identifica a documentos y conjuntos de datos información incluidos en el catálogo, incluido el propio catálogo. Un URI que contuviera `/catalogo/` podría ser el identificador de una conjunto de datos.
+* `def`: identifica a vocabularios y ontologías. Un URI que contuviera `/def/` podría ser una definición.  
+* `kos`: identifica a taxonomías, diccionarios y tesauros. Un URI que contuviera `/kos/` podría ser un término de una lista controlada. 
+* `recurso`: identifica un recurso u objeto físico o conceptual. Un URI que contuviera `/recurso/` podría ser un objeto espacial.
+
+Además de la estructura general de la URI establece una política de normalización de las mismas:
+* Seleccionar identificadores alfanuméricos cortos únicos, que sean representativos, intuitivos y semánticos.
+* Usar siempre minúsculas, salvo en los casos en los que se utilice el nombre de la clase o concepto. Habitualmente, los nombres de las clases se representan con el primer
+carácter de cada palabra en mayúsculas.
+* Eliminar todos los acentos, diéresis y símbolos de puntuación. Como excepción puede usarse el guión (–).
+* Eliminar conjunciones y artículos en los casos de que el concepto a representar contenga más de una palabra.
+* Puede usarse el guión (–) como separador entre palabras.
+* Evitar en la medida de lo posible la abreviatura de palabras, salvo que la abreviatura sea intuitiva.
+
+Los términos que componen los URI deberán ser legibles e interpretables por el mayor número de personas posible, por lo que se utilizará el castellano o cualquiera de las lenguas oficiales.
+
+# ¿Puedo usar el nombre de una organización en el espacio de nombres?
+
+No. Es una mala práctica. Normalmente genera problemas de mantenimiento ya tanto que el nombre de la organización puede cambiar con el tiempo como puede transferirse a otra organización el mantenimiento de la colección de datos.
+
+# ¿Puedo usar el nombre de una organización en el identificador local?
+
+No. Es una mala práctica. En la mayoría de los casos conocidos la presencia de ese nombre en la URI publicada no se corresponde a un uso real como parte del identificador local en los sistemas de información del publicador.
+
+# ¿Puedo usar identificadores temáticos para implementar los identificadores de objetos espaciales?
 
 Los identificadores temáticos se utilizan como atributos en objetos espaciales y deben publicarse donde estén disponibles, pero dado que describen fenómenos del mundo real, no son adecuados para su uso como un identificador espacial de objetos.
 
-¿Los URI llevan metadatos?
+# ¿Los URI llevan metadatos?
 
 Es posible incluir algunos metadatos en el URI o como un enlace al URI (que puede desreferenciarse del URI).
 
-¿Puedo versionar URI?
+# ¿Puedo versionar URI?
 
 Sí, se puede agregar un mecanismo de control de versiones al URI y se recomienda incluir las reglas en el esquema de URI.
 
-¿Puedo cambiar la estructura de URI unos años si lo necesito?
+# ¿Puede cambiar la estructura de URI en el futuro?
 
-Si bien es posible hacer esto, la persistencia de los identificadores es fundamental para la infraestructura y el desarrollo de futuros servicios de información. Los usuarios construirán sus servicios alrededor de estos identificadores y esperan que continúen trabajando.
+Es posible pero la persistencia de los identificadores es esencial.Si bien es posible hacer esto, la persistencia de los identificadores es fundamental para la infraestructura y el desarrollo de futuros servicios de información. Los usuarios construirán sus servicios alrededor de estos identificadores y esperan que continúen trabajando.
 
-Los URI se pueden "redireccionar" cuando se desreferencia y una forma de desacoplar el esquema de URI de los detalles de implementación es usar esta capacidad estándar de HTTP. Sin embargo, como la redirección tiene un impacto en el rendimiento, la redirección se debe usar con cuidado.
+Dado que las URI en INSPIRE deben ser permanentes, el cambio de estructura de URI implica el mantenimiento en línea de la vieja estructura. Este mantenimiento se puede implementar de tres maneras:
+* _Redirección a la nueva URI_. Se responde a la petición redirigiendo al cliente a la URI equivalente en el nuevo esquema.
+* _Proxy inverso a la nueva URI_. El servidor que mantiene las viejas URI hace la petición a la URI equivalnte en el nuevo esquema y devuelve la respuesta al cliente.
+* _Traducción a la nueva URI_. El servidor que mantiene las viejas URI es el mismo que el que mantiene las nuevas URI interpretando la petición en los términos del nuevo esquema. 
 
-Como cualquier cambio significativo generará costos para los proveedores de datos y los usuarios, se recomienda diseñar un enfoque simple y mantenerlo en el futuro, siempre que sea posible.
+Como cualquier cambio significativo generará costes para los proveedores de datos y los usuarios, por lo que es recomendable diseñar un enfoque sostenible, siempre que sea posible.
 
-¿Usar URI significa que no puedo proteger mis datos de descargas no autorizadas?
+# ¿Usar URI significa que no puedo proteger mis datos de descargas no autorizadas?
 
-Aún puede proteger sus datos utilizando mecanismos de seguridad web estándar, aunque eso limitará claramente los beneficios más amplios de la publicación para respaldar la reutilización.
+No. Se pueden utilizar cualquier protocolo y mecanismo de seguridad compatible con el estándar http.
 
-¿Qué obtengo cuando sigo un URI?
+# ¿Qué formato obtengo cuando se resuelve una URI?
 
-Esto depende de qué y cómo el editor de datos ha configurado sus datos. Es posible publicar datos en varios formatos, p. HTML, GML, JSON, RDF, Shapefiles, GeoTIFF, etc. HTTP admite la negociación de contenido entre el cliente y el servidor. La mayoría de los proveedores de datos probablemente comiencen por satisfacer el requisito mínimo y lo extiendan a lo largo del tiempo en función de la demanda.
+Depende de la decisión del productor de datos, mientras el dato siga en línea, y de la entidad coordinadora nacional, en caso de que sepa que el recurso identificado esté dado de baja. Es posible publicar el mismo dato bajo diferentes formatos, dejando que el cliente y el servidor negocien qué formato es el más adecuado utilizando los mecanismos de negociación de contenido que ofrece http. 
 
-¿Cómo usarán los usuarios mis datos con URI?
+# ¿Cómo usarán los usuarios mis datos con URI?
 
-En todo tipo de formas, a menudo usando aplicaciones y API web ya que el URI es principalmente "legible por máquina". Esto refuerza la necesidad de mantener un enfoque consistente y simple en la publicación de datos.
+En todo tipo de formas, a menudo usando aplicaciones web. 
 
-El servicio de descubrimiento INSPIRE está diseñado para ubicar conjuntos de datos: ¿cómo encontrará un usuario un objeto espacial discreto utilizando un URI?
+# El servicio de descubrimiento INSPIRE está diseñado para localizar conjuntos de datos: ¿cómo encontrará un usuario un objeto espacial discreto utilizando un URI?
 
 Si un usuario ya tiene un URI de un objeto espacial, puede continuar usándolo para hacer referencia al objeto también en otros contextos.
 
-Si un conjunto de datos es proporcionado por un servicio de descarga que admite acceso directo, se puede identificar un objeto espacial de interés específico mediante consultas, p. usando la ubicación, identificadores temáticos u otras propiedades. Una vez identificado, el URI se puede usar para hacer referencia al objeto espacial.
+Si un conjunto de datos es proporcionado por un servicio de descarga que admite acceso directo, se puede identificar un objeto espacial de interés específico mediante consultas. Una vez identificado, el URI se puede usar para hacer referencia al objeto espacial.
 
-Para otros conjuntos de datos, es posible que deba descargarse e inspeccionarse todo el conjunto de datos para identificar el URI de un objeto espacial de interés.
+Para otros conjuntos de datos, es posible que deba descargarse e inspeccionarse todo el conjunto de datos para identificar el URI de un objeto espacial de interés. 
 
+Existe como alternativa el desarrollo nuevos tipos de servicios de descubrimiento que a partir de la información publicada en un servicio de descubrimiento INSPIRE, se descarguen previamente todo los conjuntos de datos y ofrezcan servicios de descubrimiento a nivel de dato. 
