@@ -1,5 +1,27 @@
 Este documento recoge ideas expuestas publicadas en la [FAQ de INSPIRE](https://inspire.ec.europa.eu/implementation-identifiers-using-uris-inspire-%E2%80%93-frequently-asked-questions/59309) sobre URI adaptadas a la experiencia en España junto con otras ideas recogidas de la discusión con publicadores de datos. Este documento está pensado para la extensión por lo que cualquier sugerencia de mejora/cambio hágala mediante la creación de una [Issue](https://github.com/IAAA-Lab/pid-ms/issues/new).
 
+- [¿Por qué INSPIRE recomienda usar URI del esquema http para implementar identificadores?](#-por-qu--inspire-recomienda-usar-uri-del-esquema-http-para-implementar-identificadores-)
+- [¿Cuáles son los beneficios de las URI?](#-cu-les-son-los-beneficios-de-las-uri-)
+- [¿Cómo se codifican los diferentes identificadores que se utilizan en INSPIRE?](#-c-mo-se-codifican-los-diferentes-identificadores-que-se-utilizan-en-inspire-)
+- [¿Cuál es el papel de los URI en los servicios de descarga?](#-cu-l-es-el-papel-de-los-uri-en-los-servicios-de-descarga-)
+- [¿Qué otros tipos de recursos se identifican utilizando URI?](#-qu--otros-tipos-de-recursos-se-identifican-utilizando-uri-)
+- [¿Podemos ver ejemplos concretos del uso de URI en INSPIRE?](#-podemos-ver-ejemplos-concretos-del-uso-de-uri-en-inspire-)
+- [¿Quién asigna los URI?](#-qui-n-asigna-los-uri-)
+- [¿Va a existir alguna infraestructura a nivel UE para asignar URI?](#-va-a-existir-alguna-infraestructura-a-nivel-ue-para-asignar-uri-)
+- [¿Qué hacer mientras que no exista un mecanismo nacional de asignación de URI?](#-qu--hacer-mientras-que-no-exista-un-mecanismo-nacional-de-asignaci-n-de-uri-)
+- [¿Cómo nos afecta la [Norma Técnica de Interoperabilidad de Reutilización de Recursos de Información](https://www.boe.es/boe/dias/2013/03/04/pdfs/BOE-A-2013-2380.pdf)?](#-c-mo-nos-afecta-la--norma-t-cnica-de-interoperabilidad-de-reutilizaci-n-de-recursos-de-informaci-n--https---wwwboees-boe-dias-2013-03-04-pdfs-boe-a-2013-2380pdf--)
+- [¿Puedo usar el nombre de una organización en el espacio de nombres?](#-puedo-usar-el-nombre-de-una-organizaci-n-en-el-espacio-de-nombres-)
+- [¿Puedo usar el nombre de una organización en el identificador local?](#-puedo-usar-el-nombre-de-una-organizaci-n-en-el-identificador-local-)
+- [¿Puedo usar identificadores temáticos para implementar los identificadores de objetos espaciales?](#-puedo-usar-identificadores-tem-ticos-para-implementar-los-identificadores-de-objetos-espaciales-)
+- [¿Los URI llevan metadatos?](#-los-uri-llevan-metadatos-)
+- [¿Puedo versionar URI?](#-puedo-versionar-uri-)
+- [¿Puede cambiar la estructura de URI en el futuro?](#-puede-cambiar-la-estructura-de-uri-en-el-futuro-)
+- [¿Usar URI significa que no puedo proteger mis datos de descargas no autorizadas?](#-usar-uri-significa-que-no-puedo-proteger-mis-datos-de-descargas-no-autorizadas-)
+- [¿Qué formato obtengo cuando se resuelve una URI?](#-qu--formato-obtengo-cuando-se-resuelve-una-uri-)
+- [¿Cómo usarán los usuarios mis datos con URI?](#-c-mo-usar-n-los-usuarios-mis-datos-con-uri-)
+- [El servicio de descubrimiento INSPIRE está diseñado para localizar conjuntos de datos: ¿cómo encontrará un usuario un objeto espacial discreto utilizando un URI?](#el-servicio-de-descubrimiento-inspire-est--dise-ado-para-localizar-conjuntos-de-datos---c-mo-encontrar--un-usuario-un-objeto-espacial-discreto-utilizando-un-uri-)
+
+
 # ¿Por qué INSPIRE recomienda usar URI del esquema http para implementar identificadores?
 
 Originalmente, la implementación de INSPIRE no estaba restringida a la Web por lo que se consideraron otros mecanismo de identificación. [Ahora no hay expectativa de que se utilice una red diferente a la Web en INSPIRE](https://inspire.ec.europa.eu/implementation-identifiers-using-uris-inspire-%E2%80%93-frequently-asked-questions/59309). En la Web la información se referencia mediante URI del esquema http. Por lo tanto, para que INSPIRE pueda ser interoperable con otras infraestructuras de información, en particular en el contexto del gobierno electrónico, el uso de URI del esquema http se considera prudente.
