@@ -9,7 +9,7 @@ Este documento recoge ideas expuestas publicadas en la [FAQ de INSPIRE](https://
 - [¿Quién asigna los URI?](#quién-asigna-los-uri)
 - [¿Va a existir alguna infraestructura a nivel UE para asignar URI?](#va-a-existir-alguna-infraestructura-a-nivel-ue-para-asignar-uri)
 - [¿Qué hacer mientras que no exista un mecanismo nacional de asignación de URI?](#qué-hacer-mientras-que-no-exista-un-mecanismo-nacional-de-asignación-de-uri)
-- [¿Cómo nos afecta la Norma Técnica de Interoperabilidad de Reutilización de Recursos de Información?](#cómo-nos-afecta-la-norma-técnica-de-interoperabilidad-de-reutilización-de-recursos-de-información)
+- [¿Cómo nos afecta la NTI de Reutilización de Recursos de Información?](#cómo-nos-afecta-la-norma-técnica-de-interoperabilidad-de-reutilización-de-recursos-de-información)
 - [¿Puedo usar el nombre de una organización en el espacio de nombres?](#puedo-usar-el-nombre-de-una-organización-en-el-espacio-de-nombres)
 - [¿Puedo usar el nombre de una organización en el identificador local?](#puedo-usar-el-nombre-de-una-organización-en-el-identificador-local)
 - [¿Puedo usar identificadores temáticos para implementar los identificadores de objetos espaciales?](#puedo-usar-identificadores-temáticos-para-implementar-los-identificadores-de-objetos-espaciales)
@@ -21,16 +21,17 @@ Este documento recoge ideas expuestas publicadas en la [FAQ de INSPIRE](https://
 - [¿Cómo usarán los usuarios mis datos con URI?](#cómo-usarán-los-usuarios-mis-datos-con-uri)
 - [El servicio de descubrimiento INSPIRE está diseñado para localizar conjuntos de datos: ¿cómo encontrará un usuario un objeto espacial discreto utilizando un URI?](#el-servicio-de-descubrimiento-inspire-está-diseñado-para-localizar-conjuntos-de-datos-cómo-encontrará-un-usuario-un-objeto-espacial-discreto-utilizando-un-uri)
 
+***
 
 # ¿Por qué INSPIRE recomienda usar URI del esquema http para implementar identificadores?
 
-Originalmente, la implementación de INSPIRE no estaba restringida a la Web por lo que se consideraron otros mecanismo de identificación. [Ahora no hay expectativa de que se utilice una red diferente a la Web en INSPIRE](https://inspire.ec.europa.eu/implementation-identifiers-using-uris-inspire-%E2%80%93-frequently-asked-questions/59309). En la Web la información se referencia mediante URI del esquema http. Por lo tanto, para que INSPIRE pueda ser interoperable con otras infraestructuras de información, en particular en el contexto del gobierno electrónico, el uso de URI del esquema http se considera prudente.
+Originalmente la implementación de INSPIRE no estaba restringida a la Web por lo que se consideraron otros mecanismo de identificación. [Ahora no hay expectativa de que se utilice una red diferente a la Web en INSPIRE](https://inspire.ec.europa.eu/implementation-identifiers-using-uris-inspire-%E2%80%93-frequently-asked-questions/59309). En la Web la información se referencia mediante URI del esquema http. Por lo tanto, para que INSPIRE pueda ser interoperable con otras infraestructuras de información, en particular en el contexto del gobierno electrónico, el uso de URI del esquema http se considera prudente.
 
-No es obligatorio que una http URI se resuelva a una representación del recurso INSPIRE identificado, aunque se considera una buena práctica para algunos recursos INSPIRE como los objetos espaciales.
+No es obligatorio que cualquier http URI se resuelva a una representación del recurso INSPIRE identificado, sin embargo se considera una buena práctica para algunos tipos de recursos INSPIRE como los objetos espaciales.
 
 # ¿Cuáles son los beneficios de las URI?
 
-Se considera que son relativamente fácil de implementar en la potente y altamente escalable infraestructura de la Web. La integración de INSPIRE en la Web favorece la reutilización de datos espaciales de INSPIRE por parte de otras comunidades en la medida que se utilizan tecnologías y protocolos familiares.
+Se considera que son relativamente fáciles de implementar en la Web. La integración de INSPIRE en la Web favorece la reutilización de datos espaciales de INSPIRE por parte de otras comunidades en la medida que se utilizan tecnologías y protocolos familiares.
 
 El diseño adecuado de esquema URI utilizado para INSPIRE es importante para respaldar su sostenibilidad a lo largo del tiempo. Ejemplos de diseño se pueden encontrar en el [D2.5 Anexo H (informativo) Implementation of Identifiers using URIs in INSPIRE](http://inspire.ec.europa.eu/documents/Data_Specifications/D2.5_v3.4rc3.pdf).
 
@@ -41,9 +42,9 @@ En el formato GML:
 * Como atributos `inspireId` del objeto espacial usando el tipo de datos `base:identifier`.
 * Si es un identificador temático (identificador de un fenómeno del mundo real) se codifican como atributos del objeto espacial usando el tipo de datos `base2:ThematicIdentifiers`
 
-Está en discusión si se mantiene o se descarta la propiedad `inspireId` en el formato GML.
+Está todavía en discusión si se mantiene o se descarta la propiedad `inspireId` en el formato GML.
 
-En otros formatos, la codificación de los identificadores tendrá que ser especificada caso por caso dependiendo de las características del formato.
+En otros formatos la codificación de los identificadores tendrá que ser especificada caso por caso dependiendo de las características propias del formato.
 
 # ¿Cuál es el papel de los URI en los servicios de descarga?
 
