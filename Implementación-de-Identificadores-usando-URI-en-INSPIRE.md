@@ -8,6 +8,7 @@ Este documento recoge ideas expuestas publicadas en la [FAQ de INSPIRE](https://
 - [¿Podemos ver ejemplos concretos del uso de URI en INSPIRE?](#podemos-ver-ejemplos-concretos-del-uso-de-uri-en-inspire)
 - [¿Quién asigna los URI?](#quién-asigna-los-uri)
 - [¿Va a existir alguna infraestructura a nivel UE para asignar URI?](#va-a-existir-alguna-infraestructura-a-nivel-ue-para-asignar-uri)
+- [¿Cuál es el mecanismo a nivel de España?](#cuál-es-el-mecanismo-a-nivel-de-españa)
 - [¿Qué hacer mientras que no exista un mecanismo nacional de asignación de URI?](#qué-hacer-mientras-que-no-exista-un-mecanismo-nacional-de-asignación-de-uri)
 - [¿Cómo nos afecta la NTI de Reutilización de Recursos de Información?](#cómo-nos-afecta-la-norma-técnica-de-interoperabilidad-de-reutilización-de-recursos-de-información)
 - [¿Puedo usar el nombre de una organización en el espacio de nombres?](#puedo-usar-el-nombre-de-una-organización-en-el-espacio-de-nombres)
@@ -78,6 +79,21 @@ En condiciones ideales, en cada estado miembro debe haber una entidad coordinado
 # ¿Va a existir alguna infraestructura a nivel UE para asignar URI?
 
 No. Tal vez si hay algún conjunto de datos verdaderamente paneuropeo.
+
+# ¿Cuál es el mecanismo a nivel de España?
+
+Por ahora sólo hay una propuesta que está recogida en el documento [Política Común de URI Persistentes para INSPIRE en España (2017)](http://www.idee.es/resources/documentos/PoliticaPID_CODIIGE.PDF). El documento contiene una propuesta de gobernanza y una propuesta técnica, así como una serie de casos de uso donde se muestran las
+ventajas de la propuesta. También incluye información de [PID-MS](https://github.com/IAAA-Lab/pid-ms) al ser un ejemplo de implementación de la parte técnica de la propuesta. El documento está en estado borrador por lo que está abierto a comentarios, propuestas, cambios y evolución. 
+
+El documento propone el siguiente patrón para los PID de objetos espaciales:
+
+> `https://datos.idee.es/recurso/{namespace}/{localId}[/{versionId}]`
+
+y el siguiente para conjuntos de datos espaciales:
+
+> `https://datos.idee.es/catalogo/{cdeId}`
+
+Su diseño está fuertemente influenciado por la [Norma Técnica de Interoperabilidad de Reutilización de Recursos de Información](#cómo-nos-afecta-la-norma-técnica-de-interoperabilidad-de-reutilización-de-recursos-de-información) 
 
 # ¿Qué hacer mientras que no exista un mecanismo nacional de asignación de URI?
 
